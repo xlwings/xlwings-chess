@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "xlwings-chess"
+dynamic = ["version"]
+description = "Play chess against the computer in the Excel grid: a plugin for xlwings Studio"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Zoomer Analytics GmbH" }]
+requires-python = ">=3.12"
+dependencies = [
+    # Event handlers (@xw.on)
+    "xlwings>=0.37.15",
+    # Also installs the chess package. Don't list chess here: sunfish pins its version,
+    # and Pyodide's micropip fails if it has picked another one for this package.
+    "sunfish>=2026.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/xlwings/xlwings-chess"
+Source = "https://github.com/xlwings/xlwings-chess"
+Issues = "https://github.com/xlwings/xlwings-chess/issues"
+
+[project.entry-points.xlwings_studio]
+scripts = "xlwings_chess.scripts"
+handlers = "xlwings_chess.handlers"
+
+[tool.hatch.version]
+# The version comes from the git tag, e.g., 0.1.0
+source = "vcs"
+
+[tool.hatch.version.raw-options]
+local_scheme = "node-and-date"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

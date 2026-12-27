@@ -1,0 +1,243 @@
+/* The accent matches the dark squares on the sheet */
+.chess-page {
+  --chess-accent: #8f6243;
+  --chess-accent-dark: #774f34;
+  --chess-tile: #cda97e;
+}
+
+.chess-page [hidden] {
+  display: none !important;
+}
+
+.chess-page .btn-primary {
+  --bs-btn-bg: var(--chess-accent);
+  --bs-btn-border-color: var(--chess-accent);
+  --bs-btn-hover-bg: var(--chess-accent-dark);
+  --bs-btn-hover-border-color: var(--chess-accent-dark);
+  --bs-btn-active-bg: var(--chess-accent-dark);
+  --bs-btn-active-border-color: var(--chess-accent-dark);
+  --bs-btn-disabled-bg: var(--chess-accent);
+  --bs-btn-disabled-border-color: var(--chess-accent);
+  --bs-btn-focus-shadow-rgb: 143, 98, 67;
+}
+
+/* xlwings Studio's theme sets a green background for these states instead of using the
+   variables. The additional .btn is needed to take precedence. */
+.chess-page .btn.btn-primary:focus {
+  background-color: var(--chess-accent);
+}
+
+.chess-page .btn.btn-primary:hover,
+.chess-page .btn.btn-primary:active {
+  background-color: var(--chess-accent-dark);
+}
+
+.chess-page .btn-link {
+  --bs-btn-color: var(--bs-secondary-color);
+  --bs-btn-hover-color: var(--bs-body-color);
+}
+
+.chess-page .chess-title {
+  color: var(--bs-body-color);
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.chess-page .chess-muted {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  margin: 0.25rem 0 0;
+}
+
+.chess-page .chess-label {
+  color: var(--bs-secondary-color);
+  float: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin: 0 0 0.375rem;
+}
+
+/* New game */
+
+.chess-page fieldset {
+  min-width: 0;
+}
+
+.chess-page .chess-setup {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.chess-page .chess-hero {
+  align-items: center;
+  display: flex;
+  gap: 0.875rem;
+}
+
+.chess-page .chess-hero img {
+  background: var(--chess-tile);
+  border-radius: 0.75rem;
+  flex: none;
+  height: 4rem;
+  padding: 0.25rem;
+  width: 4rem;
+}
+
+.chess-page .chess-choices {
+  display: grid;
+  gap: 0.5rem;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+/* The label is the visible control, the radio button stays usable by keyboard */
+.chess-page .chess-choices input {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.chess-page .chess-choices label {
+  align-items: center;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  gap: 0.25rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.chess-page .chess-choices label:hover {
+  background: var(--bs-tertiary-bg);
+}
+
+.chess-page .chess-choices input:checked + label {
+  border-color: var(--chess-accent);
+  box-shadow: inset 0 0 0 1px var(--chess-accent);
+  font-weight: 600;
+}
+
+.chess-page .chess-choices input:focus-visible + label {
+  outline: 2px solid var(--chess-accent);
+  outline-offset: 2px;
+}
+
+.chess-page .chess-choices img {
+  background: var(--chess-tile);
+  border-radius: 0.375rem;
+  height: 2.5rem;
+  width: 2.5rem;
+}
+
+/* Current game */
+
+.chess-page .chess-heading {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chess-page .chess-level {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+}
+
+.chess-page .chess-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0.75rem;
+  padding: 0.75rem;
+}
+
+.chess-page .chess-player {
+  align-items: center;
+  display: flex;
+  gap: 0.625rem;
+}
+
+.chess-page .chess-player > img {
+  background: var(--chess-tile);
+  border-radius: 0.5rem;
+  flex: none;
+  height: 2.5rem;
+  width: 2.5rem;
+}
+
+/* The name (1.125rem), the gap, and a row of captured pieces (1.25rem) are together as high
+   as the king */
+.chess-page .chess-player > div {
+  line-height: 1.125rem;
+}
+
+.chess-page .chess-captures {
+  align-items: center;
+  color: var(--bs-secondary-color);
+  display: flex;
+  font-size: 0.8125rem;
+  gap: 0.5rem;
+  margin-top: 0.125rem;
+}
+
+.chess-page .chess-captures:empty {
+  display: none;
+}
+
+/* Same background as the kings, so that both colors are readable in both themes */
+.chess-page .chess-captured {
+  background: var(--chess-tile);
+  border-radius: 0.375rem;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 0.5rem 0 0.125rem;
+}
+
+/* The pieces overlap, so that all 15 fit into a narrow task pane. They're drawn slightly
+   below the middle of their icons, so move them up. */
+.chess-page .chess-captured img {
+  height: 1.25rem;
+  margin-right: -0.375rem;
+  transform: translateY(-4%);
+  width: 1.25rem;
+}
+
+.chess-page .chess-actions {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, auto);
+  margin-bottom: 1.25rem;
+}
+
+.chess-page .chess-moves {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+  margin: 0;
+  min-height: 10rem;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.chess-page .chess-moves li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 1fr;
+  padding: 0.1875rem 0.625rem;
+}
+
+.chess-page .chess-moves li:nth-child(odd) {
+  background: var(--bs-tertiary-bg);
+}
+
+.chess-page .chess-moves li > :first-child {
+  color: var(--bs-secondary-color);
+}
+
+.chess-page .chess-moves .chess-last {
+  font-weight: 700;
+}

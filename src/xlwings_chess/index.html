@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Chess</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="chess-page">
+      <p id="chess-error" class="text-danger" role="alert" hidden></p>
+      <form id="chess-setup" class="chess-setup" hidden>
+        <div class="chess-hero">
+          <img data-piece="N" alt="" />
+          <div>
+            <h1 class="chess-title">Chess</h1>
+            <p class="chess-muted">Play against the computer, right in the grid.</p>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="chess-label">Play as</legend>
+          <div class="chess-choices">
+            <input id="chess-white" type="radio" name="color" value="White" checked />
+            <label for="chess-white"><img data-piece="K" alt="" />White</label>
+            <input id="chess-black" type="radio" name="color" value="Black" />
+            <label for="chess-black"><img data-piece="k" alt="" />Black</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="chess-label">Level</legend>
+          <div class="chess-choices">
+            <input id="chess-easy" type="radio" name="level" value="Easy" />
+            <label for="chess-easy">Easy</label>
+            <input id="chess-medium" type="radio" name="level" value="Medium" checked />
+            <label for="chess-medium">Medium</label>
+            <input id="chess-hard" type="radio" name="level" value="Hard" />
+            <label for="chess-hard">Hard</label>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-primary w-100" type="submit">Start game</button>
+        <button id="chess-cancel" class="btn btn-link w-100" type="button" hidden>Back to the current game</button>
+      </form>
+
+      <div id="chess-game" hidden>
+        <div class="chess-heading">
+          <h1 id="chess-title" class="chess-title" aria-live="polite">Chess</h1>
+          <span id="chess-level" class="chess-level"></span>
+        </div>
+        <p id="chess-help" class="chess-muted">Click a piece on the Chess sheet, then click where it should go.</p>
+
+        <div class="chess-card">
+          <div class="chess-player">
+            <img id="chess-computer-icon" alt="" />
+            <div>
+              <div>Computer</div>
+              <div id="chess-computer-captures" class="chess-captures"></div>
+            </div>
+          </div>
+          <div class="chess-player">
+            <img id="chess-human-icon" alt="" />
+            <div>
+              <div>You</div>
+              <div id="chess-human-captures" class="chess-captures"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chess-actions">
+          <button id="chess-hint" class="btn btn-outline-secondary btn-sm" type="button">Hint</button>
+          <button id="chess-undo" class="btn btn-outline-secondary btn-sm" type="button">Undo</button>
+          <button id="chess-new" class="btn btn-primary btn-sm" type="button">New game</button>
+        </div>
+
+        <h2 class="chess-label">Moves</h2>
+        <ol id="chess-moves" class="chess-moves"></ol>
+        <p id="chess-no-moves" class="chess-muted">No moves yet.</p>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
